@@ -7,7 +7,7 @@ VER = int(time.time())   # cache-busting stamp appended to asset URLs each build
 BASE = "https://anupreetwalia.com"   # canonical origin for SEO
 
 PERSON_LD = '''<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Anupreet Walia","url":"https://anupreetwalia.com","jobTitle":"CTO & Co-Founder","worksFor":{"@type":"Organization","name":"Brevian AI"},"description":"Engineering executive and technical co-founder. CTO & Co-Founder of Brevian AI. 19+ years building AI products and scaling teams across AI/ML systems, knowledge graphs, RAG, and agentic AI.","sameAs":["https://www.linkedin.com/in/anupreetwalia/","https://github.com/anusual","https://scholar.google.com/citations?user=_PfGUfcAAAAJ"],"address":{"@type":"PostalAddress","addressLocality":"San Mateo","addressRegion":"CA","addressCountry":"US"}}
+{"@context":"https://schema.org","@type":"Person","name":"Anupreet Walia","url":"https://anupreetwalia.com","jobTitle":"VP of Engineering","worksFor":{"@type":"Organization","name":"Comfy Org"},"description":"Engineering executive and technical co-founder. VP of Engineering at Comfy Org. 19+ years building AI products and scaling teams across AI/ML systems, knowledge graphs, RAG, and agentic AI.","sameAs":["https://www.linkedin.com/in/anupreetwalia/","https://github.com/anusual","https://scholar.google.com/citations?user=_PfGUfcAAAAJ"],"address":{"@type":"PostalAddress","addressLocality":"San Mateo","addressRegion":"CA","addressCountry":"US"}}
 </script>
 '''
 
@@ -89,7 +89,9 @@ def write(path, html):
 
 # ---------------------------------------------------------------- HOME
 roles = [
-    ("12/2024 to now", "CTO &amp; Co-Founder", "Brevian AI",
+    ("08/2026 to now", "VP of Engineering", "Comfy Org",
+     "ComfyUI, the open-source node-based tool for generative AI workflows, and Comfy Cloud, the hosted platform that runs them. Lead engineering."),
+    ("2024–2026", "CTO &amp; Co-Founder", "Brevian AI",
      "AI sales intelligence built on a structured knowledge graph and a multi-agent LLM system. Set product vision, designed the architecture, and built the engineering org. Shipped Meeting Prep, Live Assist, Sales Coaching, and CRM Updates."),
     ("2024", "VP of Engineering", "Baseten",
      "ML infrastructure for deploying and serving AI models at scale. Led developer experience and model observability on TRT-LLM and vLLM, drove SOC2, and launched the self-hosted enterprise offering."),
@@ -925,7 +927,10 @@ write("patents.html", page("Patents · Anupreet Walia", patents_body, "patents",
 
 # ---------------------------------------------------------------- RESUME
 resume_roles = [
-    ("CTO &amp; Co-Founder", "Brevian AI (Felicis)", "San Mateo, CA", "12/02/2024 – Present",
+    ("VP of Engineering", "Comfy Org", "San Francisco, CA", "08/31/2026 – Present",
+     "ComfyUI, the open-source node-based tool for generative AI workflows, and Comfy Cloud, the hosted platform that runs them.",
+     []),
+    ("CTO &amp; Co-Founder", "Brevian AI (Felicis)", "San Mateo, CA", "12/02/2024 – 08/28/2026",
      "AI sales intelligence built on structured knowledge and multi-agent LLM systems.",
      ["Set product and technical strategy around structured sales intelligence, using a shared knowledge model to connect customer, product, meeting, and CRM data.",
       "Took the strategy from concept to product, shipping Meeting Prep, Live Assist, Sales Coaching, and CRM Updates and using customer feedback to drive the roadmap.",
@@ -968,7 +973,7 @@ for title, org, loc, when, blurb, bullets in resume_roles:
   <div class="cv-head"><h3>{title} · <span class="org">{org}</span></h3><span class="cv-when">{when}</span></div>
   <div class="cv-loc">{loc}</div>
   {blurb_html}
-  <ul>{bl}</ul>
+  {f"<ul>{bl}</ul>" if bullets else ""}
 </div>'''
 
 resume_body = f'''<section style="border:none"><div class="wrap">
